@@ -2101,6 +2101,18 @@ document.head.appendChild(shakeStyle);
       .setMimeType(ContentService.MimeType.JSON);
   }
 
+  // Candado: si MercadoPago manda dos avisos a la vez, el segundo espera al primero
+  // y encuentra la fila ya creada (evita filas duplicadas y emails repetidos).
+  function handleDataInterno(e) {
+    const lock = LockService.getScriptLock();
+    lock.waitLock(30000);
+    try {
+      return handleDataInterno(e);
+    } finally {
+      lock.releaseLock();
+    }
+  }
+
   // Guarda o actualiza un participante. Si el ID ya existe en la hoja,
   // pisa esa misma fila en vez de agregar una nueva (evita duplicados si
   // sendToSheet() se dispara más de una vez para el mismo pago).
