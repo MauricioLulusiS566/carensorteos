@@ -1806,21 +1806,29 @@ function submitForm(e){
   closeModal('form-overlay');
   document.getElementById('f').reset();
 
-  /* Guardar TODOS los datos en localStorage — nada va a la planilla hasta que paguen */
+  const fechaReg = new Date().toLocaleString('es-AR');
+
+  /* Copia local (solo para el email de confirmación). La planilla NO se escribe desde acá:
+     la fila la crea el servidor cuando MercadoPago confirma que el pago fue aprobado. */
   localStorage.setItem('sorteoParticip', JSON.stringify({
-    id: participId, fecha: new Date().toLocaleString('es-AR'),
+    id: participId, fecha: fechaReg,
     nombre, apellido, email, telefono: tel,
     localidad: loc, instagram: ig,
     opcion: OPS[pendingIdx].label, monto: OPS[pendingIdx].price,
     estado: '✅ Pagado'
   }));
 
-  /* Crear checkout de MP via función Netlify (mismo dominio, sin CORS) */
-  fetch('/api/crear-pago?' + new URLSearchParams({
-    id: participId, email,
-    opcion: OPS[pendingIdx].label,
-    monto: OPS[pendingIdx].price
-  }).toString())
+  /* Crear el pago en MP. El servidor guarda estos datos en el pedido y fija el precio. */
+  fetch('/api/crear-pago', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      id: participId, fecha: fechaReg,
+      nombre, apellido, email, telefono: tel,
+      localidad: loc, instagram: ig,
+      opcion: OPS[pendingIdx].label
+    })
+  })
     .then(r => r.json())
     .then(data => {
       if(data.url) {
@@ -1912,6 +1920,8 @@ function launchConfetti(){
 }
 
 /* ── Detectar redirect de MercadoPago ───────────── */
+/* El cartel de "pago confirmado" solo aparece si MercadoPago confirma el pago.
+   La planilla la completa el servidor (aviso de pago aprobado), no esta página. */
 (function(){
   const params = new URLSearchParams(location.search);
   if(params.get('pagado') !== '1') return;
@@ -1920,28 +1930,38 @@ function launchConfetti(){
 
   const confirmarId = params.get('id');
 
-  window.addEventListener('load', () => {
+  window.addEventListener('load', async () => {
     if(!confirmarId) return;
 
-    /* Leer datos del localStorage */
-    const raw = localStorage.getItem('sorteoParticip');
-    if(raw) {
-      const data = JSON.parse(raw);
-      localStorage.removeItem('sorteoParticip');
-
-      /* Guardar en planilla RECIÉN AHORA que pagó */
-      sendToSheet(data);
-
-      /* Enviar email con EmailJS */
-      sendEmail(data);
+    async function estaPagado(){
+      try {
+        const r = await fetch('/api/verificar-pago?id=' + encodeURIComponent(confirmarId), { cache: 'no-store' });
+        return !!(await r.json()).pagado;
+      } catch(e) { return false; }
     }
 
-    /* Confirmar en GAS (actualiza estado a ✅ Pagado si ya existe) */
-    fetch(CFG.googleSheetUrl + '?' + new URLSearchParams({
-      action: 'confirmar', id: confirmarId
-    }).toString(), { mode: 'no-cors' }).catch(() => {});
+    /* MercadoPago puede tardar unos segundos en reflejar el pago: reintenta un rato */
+    let pagado = false;
+    for(let i = 0; i < 6 && !pagado; i++){
+      pagado = await estaPagado();
+      if(!pagado) await new Promise(r => setTimeout(r, 2500));
+    }
 
-    /* Mostrar modal verde */
+    if(!pagado){
+      alert('Todavía no vemos tu pago. Si ya pagaste, en unos minutos te llega el mail con tu número de participación (ID: ' + confirmarId + ').');
+      return;
+    }
+
+    /* Email de confirmación (solo con pago verificado) */
+    const raw = localStorage.getItem('sorteoParticip');
+    if(raw) {
+      try {
+        const data = JSON.parse(raw);
+        if(data.id === confirmarId) sendEmail(data);
+      } catch(e) {}
+      localStorage.removeItem('sorteoParticip');
+    }
+
     document.getElementById('paid-id-num').textContent = confirmarId;
     openModal('paid-overlay');
     launchConfetti();
