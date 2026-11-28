@@ -1,7 +1,7 @@
 const MP_TOKEN = process.env.MP_ACCESS_TOKEN || 'APP_USR-5948561016629947-042709-8234f9d46d2db8b086f7211c567be26c-567015851';
 
 /* Apps Script que guarda la fila en la planilla (el mismo que usa la página) */
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbxfjWD1Vo9-8qENmqw3kUw97Nl9ZKJS4EUcQS3_lWcjIsBfymXX6n7b6Z8sXOCpl8F7/exec';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbyWOkFn97DFMsxmZxpzRWhh2xqIe46kKmMY0dh7JlpGXylxtHQT1pWm7WFW8_K3Y4-pcA/exec';
 
 const PRECIOS = { '8 Chances': 3500, '16 Chances': 6000, '45 Chances': 15000 };
 
