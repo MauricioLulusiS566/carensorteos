@@ -47,12 +47,12 @@ module.exports = async (req, res) => {
           fecha:     limpiar(p.fecha, 40)
         },
         back_urls: {
-          success: 'https://carensorteos.com?pagado=1&id=' + id,
-          failure: 'https://carensorteos.com',
-          pending: 'https://carensorteos.com'
+          success: 'https://www.carensorteos.com/?pagado=1&id=' + id,
+          failure: 'https://www.carensorteos.com',
+          pending: 'https://www.carensorteos.com'
         },
         auto_return: 'approved',
-        notification_url: 'https://carensorteos.com/api/ipn-mp'
+        notification_url: 'https://www.carensorteos.com/api/ipn-mp'
       })
     });
 
