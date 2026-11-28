@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gran Sorteo Honda Wave 110 0km · CarenSorteos</title>
-  <meta name="description" content="Participá del gran sorteo de una Honda Wave 110 0km. Elegí tus chances y ganá tu moto." />
+  <title>Gran Sorteo: 2 motos 0km · CarenSorteos</title>
+  <meta name="description" content="Participá del gran sorteo de dos motos 0km: una Honda Wave 110 y una Guerrero Plus 125. Elegí tus chances y ganá." />
   <meta name="theme-color" content="#2a1512" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="🏍️ Ganá tu moto 0km · Gran Sorteo Honda Wave 110" />
-  <meta property="og:description" content="Elegí tus chances desde $3.500 y participá por una moto 0km. ¡Mucha suerte! 🍀" />
+  <meta property="og:title" content="🏍️ Ganá una moto 0km · Honda Wave 110 y Guerrero Plus 125" />
+  <meta property="og:description" content="Elegí tus chances desde $3.500 y participá por dos motos 0km. ¡Mucha suerte! 🍀" />
   <meta property="og:image" content="https://carensorteos.com/moto-premio.jpg" />
   <meta property="og:url" content="https://carensorteos.com/" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -1332,18 +1332,42 @@
     .how-note { margin-top: 26px; font-size: .85rem; color: var(--muted); text-align: center; max-width: 460px; margin-left: auto; margin-right: auto; line-height: 1.6; }
     .specs-section { padding-top: 52px; }
     @media (max-width: 560px) { .hero h1 { font-size: 3.1rem; } }
+    /* ── Cartelito de aviso ── */
+    .aviso {
+      display: flex; align-items: center; gap: 14px; max-width: 520px; margin: 0 auto 30px;
+      background: var(--amber); color: #2a1512; border-radius: 4px; padding: 12px 20px 14px;
+      box-shadow: 4px 6px 0 rgba(0,0,0,.3); transform: rotate(-1deg);
+    }
+    .aviso-hand { font-size: 2rem; line-height: 1; color: #b3261e; flex-shrink: 0; }
+    .aviso p { font-size: .92rem; line-height: 1.45; }
+    .modal .aviso { margin: 0 0 22px; max-width: none; transform: none; box-shadow: 3px 4px 0 rgba(0,0,0,.3); padding: 10px 16px 12px; }
+    @media (max-width: 560px) { .aviso { margin: 0 4px 24px; } .aviso-hand { font-size: 1.7rem; } }
+    /* ── Dos premios ── */
+    .specs-section { max-width: 1000px; }
+    .spec-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; text-align: left; }
+    .spec-col h3 { font-family: 'Fraunces', serif; font-size: 1.6rem; margin-bottom: 14px; color: var(--cream); }
+    .spec-cols .spec-sheet { max-width: none; margin: 0; }
+    @media (max-width: 760px) { .spec-cols { grid-template-columns: 1fr; gap: 36px; } }
+    /* ── Cuenta regresiva ── */
+    .cd { display: flex; gap: 10px; margin-top: 16px; }
+    .cd-b { background: #2a1512; color: var(--cream); border-radius: 6px; padding: 9px 4px 8px; min-width: 62px; text-align: center; box-shadow: 3px 4px 0 rgba(0,0,0,.22); }
+    .cd-b b { display: block; font-family: 'Fraunces', serif; font-size: 1.7rem; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .cd-b span { display: block; margin-top: 4px; font-size: .62rem; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,244,234,.65); }
+    .cd-fin { font-size: 2rem; color: #c2406b; }
+    .about .ig-follow { margin-top: 18px; }
+    @media (max-width: 560px) { .cd { justify-content: center; gap: 8px; } .cd-b { min-width: 0; flex: 1; max-width: 74px; } .cd-b b { font-size: 1.5rem; } }
   </style>
 </head>
 <body>
 
 <!-- ══════════ HERO ══════════ -->
 <section class="hero">
-  <p class="hand hero-kicker">sorteo de una moto 0km</p>
+  <p class="hand hero-kicker">sorteo el 10 de enero</p>
   <h1>Ganá tu moto</h1>
-  <p class="hero-sub">Estoy sorteando una <strong>Honda Wave 110</strong> nueva. Elegí cuántas chances querés y listo.</p>
+  <p class="hero-sub">Estoy sorteando <strong>dos motos nuevas</strong>: una Honda Wave 110 y una Guerrero Plus 125. Elegí cuántas chances querés y listo.</p>
 
   <div class="moto-wrap">
-    <img src="moto-premio.jpg" alt="Honda Wave 110 0km – Premio del sorteo" />
+    <img src="moto-premio.jpg" alt="Honda Wave 110 y Guerrero Plus 125 0km – Premios del sorteo" />
     <div class="moto-heart hand">¡mucha suerte!</div>
   </div>
   <a href="#tickets" class="hero-cta">Quiero mis chances ↓</a>
@@ -1351,22 +1375,38 @@
 
 <!-- Cartel -->
 <div class="marquee z1" aria-hidden="true">
-  <div class="marquee-track"><span>Moto 0km</span><i class="sep"></i><span>Premio real</span><i class="sep"></i><span>Participá hoy</span><i class="sep"></i><span>8 · 16 · 45 chances</span><i class="sep"></i><span>Un solo ganador</span><i class="sep"></i><span>Mucha suerte</span><i class="sep"></i><span>Moto 0km</span><i class="sep"></i><span>Premio real</span><i class="sep"></i><span>Participá hoy</span><i class="sep"></i><span>8 · 16 · 45 chances</span><i class="sep"></i><span>Un solo ganador</span><i class="sep"></i><span>Mucha suerte</span><i class="sep"></i></div>
+  <div class="marquee-track"><span>2 motos 0km</span><i class="sep"></i><span>Premio real</span><i class="sep"></i><span>Participá hoy</span><i class="sep"></i><span>8 · 16 · 45 chances</span><i class="sep"></i><span>Dos premios</span><i class="sep"></i><span>Mucha suerte</span><i class="sep"></i><span>Moto 0km</span><i class="sep"></i><span>Premio real</span><i class="sep"></i><span>Participá hoy</span><i class="sep"></i><span>8 · 16 · 45 chances</span><i class="sep"></i><span>Un solo ganador</span><i class="sep"></i><span>Mucha suerte</span><i class="sep"></i></div>
 </div>
 
 <!-- ══════════ SPECS MOTO ══════════ -->
 <section class="specs-section z1">
-  <p class="section-label hand">el premio</p>
-  <h2 class="section-title">Honda Wave 110, <em>0 km</em></h2>
-  <p class="specs-lead">Moto nueva, sin uso. Esto es lo que trae:</p>
-  <dl class="spec-sheet">
-    <div><dt>Motor</dt><dd>110 cc, 4 tiempos</dd></div>
-    <div><dt>Potencia</dt><dd>8,9 HP</dd></div>
-    <div><dt>Transmisión</dt><dd>4 velocidades</dd></div>
-    <div><dt>Tanque</dt><dd>3,7 litros</dd></div>
-    <div><dt>Tipo</dt><dd>Urbana</dd></div>
-    <div><dt>Estado</dt><dd>0 km</dd></div>
-  </dl>
+  <p class="section-label hand">los premios</p>
+  <h2 class="section-title">Dos motos, <em>0 km</em></h2>
+  <p class="specs-lead">Las dos son nuevas, sin uso. Esto es lo que trae cada una:</p>
+  <div class="spec-cols">
+    <div class="spec-col">
+      <h3>Honda Wave 110</h3>
+      <dl class="spec-sheet">
+        <div><dt>Motor</dt><dd>110 cc, 4 tiempos</dd></div>
+        <div><dt>Potencia</dt><dd>8,9 HP</dd></div>
+        <div><dt>Transmisión</dt><dd>4 velocidades</dd></div>
+        <div><dt>Tanque</dt><dd>3,7 litros</dd></div>
+        <div><dt>Tipo</dt><dd>Urbana</dd></div>
+        <div><dt>Estado</dt><dd>0 km</dd></div>
+      </dl>
+    </div>
+    <div class="spec-col">
+      <h3>Guerrero Plus 125</h3>
+      <dl class="spec-sheet">
+        <div><dt>Motor</dt><dd>119,7 cc, 4 tiempos</dd></div>
+        <div><dt>Potencia</dt><dd>7 CV</dd></div>
+        <div><dt>Transmisión</dt><dd>4 velocidades, semiautomática</dd></div>
+        <div><dt>Tanque</dt><dd>4 litros</dd></div>
+        <div><dt>Tipo</dt><dd>Urbana, tipo cub</dd></div>
+        <div><dt>Estado</dt><dd>0 km</dd></div>
+      </dl>
+    </div>
+  </div>
 </section>
 
 <!-- ══════════ FECHA + INSTAGRAM ══════════ -->
@@ -1375,8 +1415,14 @@
     <div class="ig-avatar" role="img" aria-label="Foto de perfil"></div>
     <div class="about-text">
       <p class="hand about-hand">la fecha del sorteo</p>
-      <h3>Todavía no la definí</h3>
-      <p>Cuando la tenga, la aviso por Instagram, y ahí mismo cuento quién ganó.</p>
+      <h3>10 de enero</h3>
+      <p>Ese día sorteo las motos y cuento quién ganó por Instagram.</p>
+      <div class="cd" id="cd" aria-label="Cuenta regresiva para el sorteo">
+        <div class="cd-b"><b id="cd-d">--</b><span>días</span></div>
+        <div class="cd-b"><b id="cd-h">--</b><span>horas</span></div>
+        <div class="cd-b"><b id="cd-m">--</b><span>min</span></div>
+        <div class="cd-b"><b id="cd-s">--</b><span>seg</span></div>
+      </div>
       <a class="ig-follow" href="https://www.instagram.com/careencardozo18/" target="_blank" rel="noopener">@careencardozo18 en Instagram</a>
     </div>
   </div>
@@ -1413,6 +1459,8 @@
     <p class="section-label hand">las opciones</p>
     <h2 class="section-title">¿Cuántas chances querés?</h2>
   </div>
+
+  <div class="aviso"><span class="aviso-hand hand">¡ojo!</span><p>Poné bien todos tus datos. <strong>Si no son correctos, se vuelve a sortear.</strong></p></div>
 
   <div class="tickets-grid">
 
@@ -1484,6 +1532,7 @@
     </div>
 
     <div id="opt-tag"></div>
+    <div class="aviso"><span class="aviso-hand hand">¡ojo!</span><p>Poné bien todos tus datos. <strong>Si no son correctos, se vuelve a sortear.</strong></p></div>
 
     <form id="f" onsubmit="submitForm(event)" novalidate>
       <div class="form-row">
@@ -1609,7 +1658,7 @@
         <p class="paid-id-label" style="margin-top:6px">Guardalo para el día del sorteo</p>
       </div>
 
-      <p class="paid-date">Te avisamos la <strong>fecha del sorteo</strong> por Instagram (<strong>@careencardozo18</strong>) 🍀<br>¡Mucha suerte!</p>
+      <p class="paid-date">El sorteo es el <strong>10 de enero</strong>. Mirá quién ganó en Instagram (<strong>@careencardozo18</strong>) 🍀<br>¡Mucha suerte!</p>
 
       <button class="paid-close-btn" onclick="closeModal('paid-overlay')">
         ✅ &nbsp;CERRAR
@@ -1626,7 +1675,7 @@
   <details class="faq-item"><summary>¿Cómo sé que mi participación quedó registrada?</summary>
     <p>Cuando se confirma tu pago te llega un email con tu <strong>número de participación</strong>. Guardalo: lo vas a necesitar el día del sorteo.</p></details>
   <details class="faq-item"><summary>¿Cuándo es el sorteo?</summary>
-    <p>La fecha todavía está por confirmarse. La voy a anunciar por Instagram, en <strong>@careencardozo18</strong>.</p></details>
+    <p>El sorteo es el <strong>10 de enero</strong>. Vas a ver quién ganó en mi Instagram, <strong>@careencardozo18</strong>.</p></details>
   <details class="faq-item"><summary>¿Cómo se paga?</summary>
     <p>Elegís tu opción, cargás tus datos y pagás con MercadoPago, escaneando el QR o desde el botón de pago.</p></details>
   <details class="faq-item"><summary>¿Y si el ganador no cumple con los requisitos?</summary>
@@ -1940,6 +1989,24 @@ function openFormPagado(idx){
   upd();
 })();
 
+/* ── Cuenta regresiva al 10 de enero ── */
+(function(){
+  var target = new Date('2027-01-10T12:00:00-03:00');
+  var box = document.getElementById('cd');
+  if (!box) return;
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tick(){
+    var diff = target - Date.now();
+    if (diff <= 0) { box.innerHTML = '<div class="cd-fin hand">¡hoy es el sorteo!</div>'; return false; }
+    document.getElementById('cd-d').textContent = pad(Math.floor(diff / 86400000));
+    document.getElementById('cd-h').textContent = pad(Math.floor(diff % 86400000 / 3600000));
+    document.getElementById('cd-m').textContent = pad(Math.floor(diff % 3600000 / 60000));
+    document.getElementById('cd-s').textContent = pad(Math.floor(diff % 60000 / 1000));
+    return true;
+  }
+  if (tick()) { var t = setInterval(function(){ if (!tick()) clearInterval(t); }, 1000); }
+})();
+
 /* ── Shake animation for validation ──────────────── */
 function shake(el){
   el.style.animation='none';
@@ -2040,15 +2107,15 @@ document.head.appendChild(shakeStyle);
     try {
       MailApp.sendEmail({
         to: p.email,
-        subject: '¡Registrado! ID: ' + p.id + ' — Gran Sorteo Honda Wave 110 0km',
+        subject: '¡Registrado! ID: ' + p.id + ' — Gran Sorteo Honda Wave 110 y Guerrero Plus 125 0km',
         htmlBody:
           '<h2>¡Hola ' + p.nombre + '!</h2>' +
           '<p>Tu participación quedó registrada. 🎉</p>' +
           '<p>🆔 <strong>ID:</strong> ' + p.id + '</p>' +
           '<p>🎟️ <strong>Opción:</strong> ' + p.opcion + '</p>' +
           '<p>💰 <strong>Monto:</strong> ' + p.monto + '</p>' +
-          '<p>🏍️ <strong>Premio:</strong> Honda Wave 110 0km</p>' +
-          '<p>📅 <strong>Sorteo:</strong> fecha a confirmar (te avisamos por Instagram @careencardozo18)</p>' +
+          '<p>🏍️ <strong>Premios:</strong> Honda Wave 110 y Guerrero Plus 125, 0km</p>' +
+          '<p>📅 <strong>Sorteo:</strong> 10 de enero (el ganador se anuncia por Instagram @careencardozo18)</p>' +
           '<p>¡Mucha suerte! 🍀</p>'
       });
     } catch(err) { Logger.log(err); }

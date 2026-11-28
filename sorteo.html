@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sorteo en Vivo 🏍️</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <title>Sorteo en vivo · CarenSorteos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;900&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,700&family=DM+Sans:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --orange: #ff6a00;
@@ -386,6 +386,105 @@
       opacity: 0;
       will-change: transform, opacity, filter;
     }
+    /* ══════════════════════════════════════════
+       ESTÉTICA: misma paleta y tipografías que la página principal
+    ══════════════════════════════════════════ */
+    :root {
+      --orange: #f58fb0;
+      --amber:  #f6c453;
+      --gold:   #a9d3ff;
+      --dark:   #2a1512;
+      --card:   #3a1f1b;
+      --green:  #9be3b5;
+      --cream:  #fff4ea;
+      --line:   rgba(255,236,220,.14);
+    }
+    body {
+      font-family: 'DM Sans', sans-serif; color: var(--cream);
+      background-color: var(--dark);
+      background-image:
+        radial-gradient(circle at 15% 8%,  rgba(169,211,255,.10), transparent 42%),
+        radial-gradient(circle at 85% 60%, rgba(245,143,176,.08), transparent 45%),
+        linear-gradient(rgba(255,236,220,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,236,220,.03) 1px, transparent 1px);
+      background-size: auto, auto, 84px 84px, 84px 84px;
+      background-attachment: fixed;
+    }
+    .hand { font-family: 'Caveat', cursive; font-weight: 700; letter-spacing: 0; text-transform: none; }
+
+    .lock-title, .sorteo-header h1, .panel-title, .winner-name, .tabla-title {
+      font-family: 'Fraunces', Georgia, serif; font-weight: 700; letter-spacing: 0;
+      background: none; -webkit-text-fill-color: currentColor; color: var(--cream);
+    }
+    .lock-title { font-size: 2rem; }
+    .lock-icon { display: none; }
+    #lock-screen { background: var(--dark); }
+    .lock-card, .panel, .arena, .tabla-wrap { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+    .lock-card { box-shadow: 6px 8px 0 rgba(0,0,0,.28); }
+    .lock-sub, .panel-count, .arena-hint, .loading-txt, .sorteo-header p { color: rgba(255,236,220,.6); }
+    .lock-input, .tabla-search { border-radius: 6px; border-color: var(--line); font-family: 'DM Sans', sans-serif; }
+    .lock-btn, .sortear-btn {
+      background: var(--cream); color: #2a1512; border-radius: 8px; box-shadow: none; text-transform: none;
+      font-family: 'Fraunces', serif; font-weight: 700; letter-spacing: 0;
+    }
+    .lock-btn { font-size: 1.05rem; }
+    .lock-btn:hover { box-shadow: 0 6px 0 rgba(0,0,0,.3); }
+    .sortear-btn { font-size: 2rem; padding: 18px 56px; animation: none; box-shadow: 0 7px 0 rgba(0,0,0,.35); }
+    .sortear-btn:hover { transform: translateY(-2px); }
+    .sortear-btn:active { transform: translateY(4px); box-shadow: 0 3px 0 rgba(0,0,0,.35); }
+    .sortear-btn:disabled { box-shadow: none; }
+
+    .sorteo-header { border-bottom: 1px solid var(--line); padding-top: 34px; }
+    .head-hand { font-size: 1.8rem; color: var(--orange); transform: rotate(-2deg); line-height: 1; }
+    .sorteo-header h1 { font-size: clamp(2.6rem, 9vw, 4.6rem); }
+    .sorteo-header p { letter-spacing: .5px; font-size: .95rem; }
+
+    .panel-title { font-size: 1.5rem; color: var(--cream); }
+    .participant-item { border-radius: 8px; background: rgba(255,244,234,.05); border-color: var(--line); }
+    .ticket-badge { background: rgba(169,211,255,.16); color: var(--gold); }
+    .load-btn { border-radius: 8px; text-transform: none; letter-spacing: .3px; font-size: .9rem; font-family: 'DM Sans', sans-serif; border-color: var(--line); background: rgba(255,244,234,.07); }
+
+    .slot-wrapper { background: #1f0f0c; border: 2px solid var(--cream); border-radius: 10px; box-shadow: 6px 8px 0 rgba(0,0,0,.3); }
+    .slot-glow-top    { background: linear-gradient(to bottom, #1f0f0c, transparent); }
+    .slot-glow-bottom { background: linear-gradient(to top, #1f0f0c, transparent); }
+    .slot-border { border-color: var(--amber); }
+    .slot-name { font-family: 'Fraunces', serif; font-weight: 700; letter-spacing: 0; }
+
+    #winner-overlay { background: rgba(20,8,6,.9); }
+    .winner-card { background: var(--cream); color: #2a1512; border: none; border-radius: 8px; box-shadow: 8px 10px 0 rgba(0,0,0,.35); transform-origin: center; }
+    .winner-crown { font-size: 2rem; color: #c2406b; margin-bottom: 2px; }
+    .winner-label { color: rgba(42,21,18,.6); letter-spacing: 2px; }
+    .winner-name { color: #2a1512; }
+    .winner-ig { color: #c2406b; }
+    .winner-id { font-family: 'Fraunces', serif; letter-spacing: 2px; background: rgba(42,21,18,.07); border-color: rgba(42,21,18,.25); color: #2a1512; border-radius: 6px; }
+    .winner-localidad, .winner-opcion { color: rgba(42,21,18,.7); }
+    .winner-close { background: #2a1512; color: var(--cream); border: none; border-radius: 8px; text-transform: none; letter-spacing: .3px; font-size: 1rem; }
+    .winner-close:hover { background: #c2406b; }
+
+    .tabla-title { font-size: 1.6rem; color: var(--cream); }
+    .stat-chip { border-radius: 6px; background: rgba(255,244,234,.07); border-color: var(--line); }
+    thead tr { background: rgba(255,244,234,.07); border-bottom: 1px solid var(--line); }
+    .td-id { font-family: 'Fraunces', serif; letter-spacing: 1px; color: var(--green); }
+    .td-ig { color: var(--orange); }
+    .td-monto { color: var(--amber); }
+    .badge-1, .badge-2 { background: rgba(255,244,234,.12); color: var(--cream); border-radius: 6px; }
+    .badge-3 { background: rgba(169,211,255,.18); color: #a9d3ff; border-radius: 6px; }
+    .badge-4 { background: rgba(245,143,176,.2);  color: #f58fb0; border-radius: 6px; }
+    .badge-5 { background: rgba(246,196,83,.2);   color: #f6c453; border-radius: 6px; padding: 2px 10px; font-size: .72rem; font-weight: 700; }
+    .cnt-number { font-family: 'Fraunces', serif; font-weight: 700; }
+
+    .sorteo-header p.head-hand { font-size: 1.8rem; color: var(--orange); letter-spacing: 0; margin: 0; }
+    /* celular */
+    .tabla-wrap { overflow-x: auto; }
+    table { min-width: 620px; }
+    @media (max-width: 700px) {
+      .sorteo-layout { padding: 16px; gap: 16px; }
+      .arena { padding: 24px 14px; min-height: 420px; }
+      .tabla-section { padding: 0 16px 32px; }
+      .tabla-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .sortear-btn { padding: 16px 44px; font-size: 1.7rem; }
+      .lock-card { margin: 0 16px; padding: 38px 24px; }
+    }
   </style>
 </head>
 <body>
@@ -393,11 +492,11 @@
 <!-- ── LOCK SCREEN ── -->
 <div id="lock-screen">
   <div class="lock-card">
-    <div class="lock-icon">🔐</div>
-    <div class="lock-title">ACCESO PRIVADO</div>
-    <p class="lock-sub">Sorteo Gran Premio · Solo organizadora</p>
+    <div class="lock-icon"></div>
+    <div class="lock-title">Acceso privado</div>
+    <p class="lock-sub">Solo para la organizadora</p>
     <input class="lock-input" type="password" id="pwd-input" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkPwd()" />
-    <button class="lock-btn" onclick="checkPwd()">ENTRAR →</button>
+    <button class="lock-btn" onclick="checkPwd()">Entrar →</button>
     <p class="lock-error" id="pwd-error">Contraseña incorrecta</p>
   </div>
 </div>
@@ -406,8 +505,9 @@
 <div id="main">
 
   <div class="sorteo-header">
-    <h1>🏍️ SORTEO EN VIVO</h1>
-    <p>GRAN SORTEO MOTO 0KM · 10 DE NOVIEMBRE 2026</p>
+    <p class="hand head-hand">el momento más esperado</p>
+    <h1>Sorteo en vivo</h1>
+    <p>Honda Wave 110 y Guerrero Plus 125 · 10 de enero</p>
   </div>
 
   <div class="sorteo-layout">
@@ -415,7 +515,7 @@
     <!-- Panel control -->
     <div>
       <div class="panel">
-        <div class="panel-title">CONTROL</div>
+        <div class="panel-title">Control</div>
         <div class="panel-count" id="count-txt">0 inscriptos cargados</div>
         <div class="panel-list" id="participant-list">
           <div class="loading-txt">Presioná "Cargar" →</div>
@@ -453,7 +553,7 @@
 <!-- ── TABLA ── -->
 <div class="tabla-section" id="tabla-section" style="display:none">
   <div class="tabla-header">
-    <div class="tabla-title">📋 PARTICIPANTES CARGADOS</div>
+    <div class="tabla-title">Participantes cargados</div>
     <div class="tabla-stats">
       <div class="stat-chip" id="stat-personas">0 personas</div>
       <div class="stat-chip" id="stat-boletos">0 boletos</div>
@@ -493,14 +593,14 @@
 <!-- Ganador overlay -->
 <div id="winner-overlay">
   <div class="winner-card">
-    <div class="winner-crown">🏆</div>
-    <div class="winner-label">¡GANADOR DEL SORTEO!</div>
+    <div class="winner-crown hand">¡tenemos ganador!</div>
+    <div class="winner-label">Ganador del sorteo</div>
     <div class="winner-name" id="w-name">—</div>
     <div class="winner-ig" id="w-ig"></div>
     <div class="winner-id" id="w-id">—</div>
     <div class="winner-localidad" id="w-localidad"></div>
     <div class="winner-opcion" id="w-opcion"></div>
-    <button class="winner-close" onclick="cerrarGanador()">CERRAR</button>
+    <button class="winner-close" onclick="cerrarGanador()">Cerrar</button>
   </div>
 </div>
 
@@ -594,7 +694,7 @@ function renderTabla(data) {
 
   const badgeClass = op => {
     const n = parseInt(op, 10) || 0;
-    return n >= 14 ? 'badge-4' : n >= 8 ? 'badge-3' : n >= 5 ? 'badge-2' : 'badge-1';
+    return n >= 30 ? 'badge-5' : n >= 14 ? 'badge-4' : n >= 8 ? 'badge-3' : n >= 5 ? 'badge-2' : 'badge-1';
   };
 
   const tbody = document.getElementById('tabla-body');
@@ -636,9 +736,9 @@ function mostrarCountdown(callback) {
   ];
 
   const pasos = [
-    { n: '3', color: '#ffffff', glow: '220,220,255', bg: 'rgba(120,120,230,.22)' },
-    { n: '2', color: '#ff6a00', glow: '255,106,0',   bg: 'rgba(255,80,0,.25)'    },
-    { n: '1', color: '#ffd700', glow: '255,215,0',   bg: 'rgba(255,200,0,.3)'    },
+    { n: '3', color: '#fff4ea', glow: '255,244,234', bg: 'rgba(169,211,255,.22)' },
+    { n: '2', color: '#f58fb0', glow: '245,143,176', bg: 'rgba(245,143,176,.25)' },
+    { n: '1', color: '#f6c453', glow: '246,196,83',  bg: 'rgba(246,196,83,.3)'   },
   ];
 
   overlay.classList.add('active');
@@ -761,7 +861,7 @@ function iniciarSlotMachine(ganador) {
       requestAnimationFrame(tick);
     } else {
       slotNames.innerHTML = `
-        <div class="slot-name" style="color:var(--gold);text-shadow:0 0 30px rgba(255,215,0,.8)">
+        <div class="slot-name" style="color:var(--amber);text-shadow:0 0 30px rgba(246,196,83,.6)">
           ${ganador.nombre}
         </div>`;
       setTimeout(() => mostrarGanador(ganador), 600);
@@ -771,7 +871,7 @@ function iniciarSlotMachine(ganador) {
   requestAnimationFrame(tick);
 }
 
-const colors = ['#ff6a00','#ffd700','#44dd77','#ff88cc','#88ccff','#fff'];
+const colors = ['#f58fb0','#f6c453','#9be3b5','#a9d3ff','#fff4ea'];
 function colorForName(n) {
   let h = 0; for (let c of n) h = (h * 31 + c.charCodeAt(0)) % colors.length;
   return colors[h];
@@ -801,7 +901,7 @@ function launchConfettiSorteo() {
   const cvs = document.getElementById('confetti-sorteo');
   const ctx = cvs.getContext('2d');
   cvs.width  = innerWidth; cvs.height = innerHeight;
-  const colors2 = ['#ff6a00','#ffd700','#ffb300','#fff','#44dd77','#ff44cc'];
+  const colors2 = ['#f58fb0','#a9d3ff','#f6c453','#fff4ea','#9be3b5','#e0614f'];
   const pieces  = Array.from({length:200}, () => ({
     x: Math.random() * cvs.width,
     y: -20 - Math.random() * 300,
